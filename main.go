@@ -3,7 +3,6 @@ package main
 import (
 	"flag"
 	"fmt"
-	"log"
 	"os"
 	"text/tabwriter"
 
@@ -12,7 +11,8 @@ import (
 
 func main() {
 	if err := run(); err != nil {
-		log.Fatalf("Error: %v", err)
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		os.Exit(1)
 	}
 }
 
@@ -20,6 +20,7 @@ func run() error {
 	var lang string
 	flag.StringVar(&lang, "lang", "en", `Language code (e.g. "en", "tr"), or "auto" to use the first auto-generated language`)
 	flag.Usage = func() {
+		fmt.Fprintln(flag.CommandLine.Output(), "ytr is a CLI that fetches YouTube video transcripts.")
 		fmt.Fprintf(flag.CommandLine.Output(), "Usage: %s [flags] <video-id>\n\nFlags:\n", flag.CommandLine.Name())
 		flag.PrintDefaults()
 	}
